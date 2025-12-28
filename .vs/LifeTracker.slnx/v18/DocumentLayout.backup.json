@@ -1,0 +1,54 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\dev\\LifeTracker\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|c:\\dev\\lifetracker\\views\\categoryeditview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|solutionrelative:views\\categoryeditview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|c:\\dev\\lifetracker\\services\\categoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|solutionrelative:services\\categoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CategoryEditView.xaml.cs",
+              "DocumentMoniker": "C:\\dev\\LifeTracker\\Views\\CategoryEditView.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\CategoryEditView.xaml.cs",
+              "ToolTip": "C:\\dev\\LifeTracker\\Views\\CategoryEditView.xaml.cs",
+              "RelativeToolTip": "Views\\CategoryEditView.xaml.cs",
+              "ViewState": "AgIAAKwAAAAAAAAAAAAYwLkAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:50:49.006Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CategoryService.cs",
+              "DocumentMoniker": "C:\\dev\\LifeTracker\\Services\\CategoryService.cs",
+              "RelativeDocumentMoniker": "Services\\CategoryService.cs",
+              "ToolTip": "C:\\dev\\LifeTracker\\Services\\CategoryService.cs",
+              "RelativeToolTip": "Services\\CategoryService.cs",
+              "ViewState": "AgIAADMAAAAAAAAAAAAYwD8AAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T00:59:45.398Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "LifeTracker (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "LifeTracker (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

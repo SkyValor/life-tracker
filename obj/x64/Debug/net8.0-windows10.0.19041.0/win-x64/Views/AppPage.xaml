@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="LifeTracker.Views.AppPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid>
+        <NavigationView x:ConnectionId='2' x:Name="NavView"
+                                               
+                                                                   
+                        PaneDisplayMode="Auto"
+                        AlwaysShowHeader="False">
+            <NavigationView.MenuItems>
+                <NavigationViewItem Content="Links" Icon="Link" Tag="LinksPage" />
+                <NavigationViewItem Content="Tags" Icon="Tag" Tag="TagsPage" />
+                <NavigationViewItem Content="Categories" Icon="Bookmarks" Tag="CategoriesPage" />
+            </NavigationView.MenuItems>
+            <Frame x:ConnectionId='3' x:Name="ContentFrame" Margin="15"/>
+        </NavigationView>
+    </Grid>
+</Page>
+

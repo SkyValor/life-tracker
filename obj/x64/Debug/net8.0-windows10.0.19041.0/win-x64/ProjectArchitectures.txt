@@ -1,0 +1,1 @@
+C:\dev\LifeTracker\LifeTracker.csproj;x64

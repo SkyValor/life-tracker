@@ -1,0 +1,13 @@
+App.xbf
+Dialogs\MessageDialogueContent.xbf
+MainWindow.xbf
+Pages\CategoriesPage.xbf
+Pages\LinksPage.xbf
+Pages\SampleSettingsPage.xbf
+Pages\TagsPage.xbf
+Views\AllNotesPage.xbf
+Views\AppPage.xbf
+Views\CategoryDialog.xbf
+Views\CategoryEditView.xbf
+Views\NotePage.xbf
+Views\TagDialog.xbf

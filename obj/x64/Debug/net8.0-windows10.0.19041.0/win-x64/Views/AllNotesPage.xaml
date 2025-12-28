@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page x:ConnectionId='1'
+    x:Class="LifeTracker.Views.AllNotesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:LifeTracker.Views"
+    xmlns:models="using:LifeTracker.Models"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <DataTemplate x:Key="NoteItemTemplate"
+                                              >
+            <ItemContainer x:ConnectionId='3' CornerRadius="{StaticResource OverlayCornerRadius}">
+                <Grid Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                      BorderThickness="1"
+                      BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                      CornerRadius="{StaticResource OverlayCornerRadius}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="120"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock x:ConnectionId='4'                      Margin="12,8"
+                               TextWrapping="Wrap"
+                               TextTrimming="WordEllipsis"/>
+                    <Border Grid.Row="1" Padding="8,6,0,6"
+                            Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                        <TextBlock x:ConnectionId='5'                     
+                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                    </Border>
+                </Grid>
+            </ItemContainer>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <CommandBar DefaultLabelPosition="Right">
+            <AppBarButton x:ConnectionId='7' Icon="Add" Label="New note"                            />
+            <CommandBar.Content>
+                <TextBlock Text="Quick notes" Margin="16,8"
+                           Style="{ThemeResource SubtitleTextBlockStyle}"/>
+            </CommandBar.Content>
+        </CommandBar>
+
+        <ItemsView x:ConnectionId='6'                                        
+                   Grid.Row="1" Padding="24"
+                   ItemTemplate="{StaticResource NoteItemTemplate}"
+                   SelectionMode="None"
+                   IsItemInvokedEnabled="True"
+                                                      >
+            <ItemsView.Layout>
+                <UniformGridLayout MinItemWidth="200"
+                                   MinColumnSpacing="12"
+                                   MinRowSpacing="12"
+                                   ItemsJustification="Start"/>
+            </ItemsView.Layout>
+        </ItemsView>
+    </Grid>
+</Page>
+
