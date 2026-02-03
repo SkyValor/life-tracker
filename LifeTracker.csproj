@@ -12,8 +12,11 @@
     <WinUISDKReferences>false</WinUISDKReferences>
     <EnableMsixTooling>true</EnableMsixTooling>
     <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="Dialogs\DynamicTagCreation.xaml" />
+    <None Remove="Modals\DynamicTagCreationModal.xaml" />
     <None Remove="NotePage.xaml" />
     <None Remove="Pages\CategoriesPage.xaml" />
     <None Remove="Pages\LinksPage.xaml" />
@@ -22,6 +25,9 @@
     <None Remove="Views\AllNotesPage.xaml" />
     <None Remove="Views\AppPage.xaml" />
     <None Remove="Views\CategoryDialog.xaml" />
+    <None Remove="Views\DynamicTagCreationModalView.xaml" />
+    <None Remove="Views\FilePickerCustomView.xaml" />
+    <None Remove="Views\LinkEditView.xaml" />
     <None Remove="Views\TagDialog.xaml" />
     <None Remove="Views\TagEditView.xaml" />
   </ItemGroup>
@@ -34,6 +40,7 @@
     <Content Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png" />
     <Content Include="Assets\StoreLogo.png" />
     <Content Include="Assets\Wide310x150Logo.scale-200.png" />
+    <Content Include="Assets\picture_9068962.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -49,10 +56,45 @@
     <ProjectCapability Include="Msix" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="CommunityToolkit.WinUI.Collections" Version="8.2.251219" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.ImageCropper" Version="8.2.251219" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.Primitives" Version="8.2.251219" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.Segmented" Version="8.2.251219" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.2.251219" />
+    <PackageReference Include="CommunityToolkit.WinUI.Converters" Version="8.2.251219" />
+    <PackageReference Include="CommunityToolkit.WinUI.Extensions" Version="8.2.251219" />
+    <PackageReference Include="CommunityToolkit.WinUI.Helpers" Version="8.2.251219" />
+    <PackageReference Include="CommunityToolkit.WinUI.UI.Controls.DataGrid" Version="7.1.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.0" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.7175" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.251106002" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.1" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="HtmlAgilityPack" Version="1.12.4" />
+    <PackageReference Include="HtmlAgilityPack.CssSelectors" Version="1.0.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\FilePickerCustomView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Views\CategoriesPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Views\LinksPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Views\SampleSettingsPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Views\TagsPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\LinkEditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Views\TagEditView.xaml">
@@ -65,22 +107,7 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <Page Update="Pages\CategoriesPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
     <Page Update="Views\TagDialog.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="Pages\TagsPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="Pages\SampleSettingsPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
@@ -95,12 +122,15 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <Page Update="Views\AllNotesPage.xaml">
+    <Resource Remove="Themes\Generic.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\DynamicTagCreationModalView.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <Page Update="Pages\LinksPage.xaml">
+    <Page Update="Modals\DynamicTagCreationModal.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>

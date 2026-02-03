@@ -1,6 +1,7 @@
 App.xbf
 Dialogs\MessageDialogueContent.xbf
 MainWindow.xbf
+Modals\DynamicTagCreationModal.xbf
 Pages\CategoriesPage.xbf
 Pages\LinksPage.xbf
 Pages\SampleSettingsPage.xbf
@@ -9,5 +10,9 @@ Views\AllNotesPage.xbf
 Views\AppPage.xbf
 Views\CategoryDialog.xbf
 Views\CategoryEditView.xbf
+Views\DynamicTagCreationModalView.xbf
+Views\FilePickerCustomView.xbf
+Views\LinkEditView.xbf
 Views\NotePage.xbf
 Views\TagDialog.xbf
+Views\TagEditView.xbf

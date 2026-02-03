@@ -1,14 +1,36 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Page
+<Page x:ConnectionId='1'
     x:Class="LifeTracker.Pages.LinksPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:LifeTracker.Pages"
+    xmlns:models="using:LifeTracker.Models"
+    xmlns:converters="using:LifeTracker.Converters"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
+    <Page.Resources>
+        <converters:ColorConverter x:Key="ColorConverter"/>
+        <DataTemplate x:Key="TagListViewTemplate"                        >
+            <StackPanel x:ConnectionId='7' Orientation="Horizontal" HorizontalAlignment="Left" Spacing="10">
+                <Button x:ConnectionId='8' Content="x" CornerRadius="10"                              />
+                <TextBlock x:ConnectionId='9'                      
+                           VerticalAlignment="Center"
+                                                                                                         />
+            </StackPanel>
+        </DataTemplate>
+        <DataTemplate x:ConnectionId='2' x:Name="ImageOverlayTemplate"                         >
+            <Grid x:ConnectionId='3' Width="100">
+                <Image x:ConnectionId='4'                               Stretch="Uniform"/>
+                <StackPanel Orientation="Vertical" Height="40" VerticalAlignment="Bottom" Padding="5,1,5,1"
+                            Background="LightGray" Opacity=".45">
+                    <TextBlock x:ConnectionId='5'                      />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+    
+    <Grid RowSpacing="10" ColumnSpacing="20">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
             <ColumnDefinition Width="*"/>
@@ -16,48 +38,77 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         
-        <!--
-        <CommandBar DefaultLabelPosition="Right">
-            <AppBarButton Icon="Add" Label="New" Click="NewLinkButton_Click"/>
-            <AppBarButton Icon="Edit" Label="Edit" Click="EditLinkButton_Click"/>
-            <AppBarButton Icon="Delete" Label="Delete" Click="DeleteLinkButton_Click"/>
+        <CommandBar Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Left" DefaultLabelPosition="Right">
+            <AppBarButton x:ConnectionId='18' Label="Add" Icon="Add"                            />
+            <AppBarButton x:ConnectionId='19' x:Name="EditButton" Label="Edit" Icon="Edit"                              IsEnabled="False"/>
+            <AppBarButton x:ConnectionId='20' x:Name="DeleteButton" Label="Delete" Icon="Delete"                                IsEnabled="False"/>
         </CommandBar>
-        -->
         
-        <!-- Define a Grid with two columns: one for the search and results and another for details pane -->
-
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition MinWidth="500" Width="Auto"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-
-            <!-- Inside the first Grid column, have two rows: one for the search and another for the results -->
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition MinHeight="100" Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-                
-                <!-- Expander with search parameters -->
-                <Expander IsExpanded="False"
-                          ExpandDirection="Down"
-                          VerticalAlignment="Top"
-                          Header="Search">
-                    <StackPanel Orientation="Vertical" Spacing="15">
-                        <TextBox Header="Name"/>
-                    </StackPanel>
-                </Expander>
-                
-                <!-- GridView with search results as LinkOverlayTemplate -->
-                <GridView x:ConnectionId='2' x:Name="ContentGridView"
-                          SelectionMode="Single"
-                                                                             
-                          FlowDirection="LeftToRight"/>
-            </Grid>
-        </Grid>
+        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Vertical" BorderThickness="1" BorderBrush="Red">
+            <AutoSuggestBox x:ConnectionId='16' x:Name="TagSuggestBox"
+                            Width="400"
+                            HorizontalAlignment="Left"
+                            PlaceholderText="Search a tag by name"
+                                                                         
+                                                                           
+                                                                               />
+            <ListView x:ConnectionId='17' SelectionMode="Single"
+                                                             
+                      ItemTemplate="{StaticResource TagListViewTemplate}"/>
+        </StackPanel>
+        <Button x:ConnectionId='10' Grid.Row="2" Grid.Column="0" 
+                x:Name="SearchButton" 
+                Content="Search" 
+                                            />
+        <ItemsView x:ConnectionId='11' Grid.Row="1" Grid.RowSpan="2" Grid.Column="1"
+                   x:Name="LinkItemsView"
+                                                         
+                   IsItemInvokedEnabled="True" 
+                   SelectionMode="Single" 
+                                                                      >
+            <ItemsView.ItemTemplate>
+                <DataTemplate                         >
+                    <ItemContainer x:ConnectionId='13'>
+                        <Border BorderThickness="1" BorderBrush="White" CornerRadius="12" Width="260" Height="150">
+                            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                <Image x:ConnectionId='14'                               MaxWidth="256" MaxHeight="144" Stretch="Uniform"/>
+                                <TextBlock x:ConnectionId='15'                      />
+                            </StackPanel>
+                        </Border>
+                    </ItemContainer>
+                </DataTemplate>
+            </ItemsView.ItemTemplate>
+            <ItemsView.Layout>
+                <LinedFlowLayout ItemsStretch="None" LineHeight="160" LineSpacing="10" MinItemSpacing="10"/>
+            </ItemsView.Layout>
+        </ItemsView>
+        
+        <!-- <ItemsView Grid.Row="1" Grid.Column="1" -->
+        <!--            HorizontalAlignment="Left" -->
+        <!--            ItemsSource="{x:Bind Links}" -->
+        <!--            ItemTemplate="{StaticResource LinedFlowLayoutItemTemplate}"> -->
+        <!--     <ItemsView.Layout> -->
+        <!--         <LinedFlowLayout ItemsStretch="Fill" -->
+        <!--                          LineHeight="160" -->
+        <!--                          LineSpacing="5" -->
+        <!--                          MinItemSpacing="5"/> -->
+        <!--     </ItemsView.Layout> -->
+        <!-- </ItemsView> -->
+        
+        <!-- <GridView Grid.Row="1" Grid.Column="1" -->
+        <!--           x:Name="ListGridView" -->
+        <!--           ItemsSource="{x:Bind Links}" -->
+        <!--           ItemTemplate="{StaticResource ImageOverlayTemplate}" -->
+        <!--           HorizontalAlignment="Stretch" -->
+        <!--           IsItemClickEnabled="True" -->
+        <!--           SelectionMode="Single" -->
+        <!--           ItemClick="ListGridView_OnItemClick" -->
+        <!--           BorderThickness="1" -->
+        <!--           BorderBrush="Aqua"> -->
+        <!-- </GridView> -->
     </Grid>
 </Page>
 

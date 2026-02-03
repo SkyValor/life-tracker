@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
+    <data-source source="LOCAL" name="link_manager_db.sqlite Version=3.38.0" uuid="6aac34f7-ee1a-4bf7-a0a2-18399501ed8c">
+      <driver-ref>sqlite.xerial</driver-ref>
+      <synchronize>true</synchronize>
+      <configured-by-url>true</configured-by-url>
+      <jdbc-driver>org.sqlite.JDBC</jdbc-driver>
+      <jdbc-url>jdbc:sqlite:\Users\Utilizador\AppData\Local\Packages\48be2a81-6fc8-46db-a7fa-dad54cfcd458_gzxyvevvxjppy\LocalState\db\link_manager_db.sqlite Version=3.38.0</jdbc-url>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
+  </component>
+</project>

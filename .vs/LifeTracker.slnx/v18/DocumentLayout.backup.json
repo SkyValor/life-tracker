@@ -3,12 +3,32 @@
   "WorkspaceRootPath": "C:\\dev\\LifeTracker\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|c:\\dev\\lifetracker\\views\\categoryeditview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|solutionrelative:views\\categoryeditview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|c:\\dev\\lifetracker\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|solutionrelative:app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|c:\\dev\\lifetracker\\services\\categoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|solutionrelative:services\\categoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|c:\\dev\\lifetracker\\views\\linkeditview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|solutionrelative:views\\linkeditview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|c:\\dev\\lifetracker\\views\\linkeditview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|solutionrelative:views\\linkeditview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|c:\\dev\\lifetracker\\pages\\linkspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|solutionrelative:pages\\linkspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|c:\\dev\\lifetracker\\utils\\dialogutils.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|solutionrelative:utils\\dialogutils.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|c:\\dev\\lifetracker\\views\\dynamictagcreationmodalview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|solutionrelative:views\\dynamictagcreationmodalview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|c:\\dev\\lifetracker\\modals\\dynamictagcreationmodal.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{783E21C7-CB91-4411-6954-4BA988037EEF}|LifeTracker.csproj|solutionrelative:modals\\dynamictagcreationmodal.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -23,28 +43,88 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "CategoryEditView.xaml.cs",
-              "DocumentMoniker": "C:\\dev\\LifeTracker\\Views\\CategoryEditView.xaml.cs",
-              "RelativeDocumentMoniker": "Views\\CategoryEditView.xaml.cs",
-              "ToolTip": "C:\\dev\\LifeTracker\\Views\\CategoryEditView.xaml.cs",
-              "RelativeToolTip": "Views\\CategoryEditView.xaml.cs",
-              "ViewState": "AgIAAKwAAAAAAAAAAAAYwLkAAAAvAAAAAAAAAA==",
+              "Title": "App.xaml.cs",
+              "DocumentMoniker": "C:\\dev\\LifeTracker\\App.xaml.cs",
+              "RelativeDocumentMoniker": "App.xaml.cs",
+              "ToolTip": "C:\\dev\\LifeTracker\\App.xaml.cs",
+              "RelativeToolTip": "App.xaml.cs",
+              "ViewState": "AgIAAIIAAAAAAAAAAAAAAJYAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-26T18:50:49.006Z",
+              "WhenOpened": "2026-02-03T12:04:39.203Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "CategoryService.cs",
-              "DocumentMoniker": "C:\\dev\\LifeTracker\\Services\\CategoryService.cs",
-              "RelativeDocumentMoniker": "Services\\CategoryService.cs",
-              "ToolTip": "C:\\dev\\LifeTracker\\Services\\CategoryService.cs",
-              "RelativeToolTip": "Services\\CategoryService.cs",
-              "ViewState": "AgIAADMAAAAAAAAAAAAYwD8AAABIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-22T00:59:45.398Z",
+              "Title": "LinkEditView.xaml",
+              "DocumentMoniker": "C:\\dev\\LifeTracker\\Views\\LinkEditView.xaml",
+              "RelativeDocumentMoniker": "Views\\LinkEditView.xaml",
+              "ToolTip": "C:\\dev\\LifeTracker\\Views\\LinkEditView.xaml",
+              "RelativeToolTip": "Views\\LinkEditView.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-01-28T12:19:40.566Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "LinksPage.xaml",
+              "DocumentMoniker": "C:\\dev\\LifeTracker\\Pages\\LinksPage.xaml",
+              "RelativeDocumentMoniker": "Pages\\LinksPage.xaml",
+              "ToolTip": "C:\\dev\\LifeTracker\\Pages\\LinksPage.xaml",
+              "RelativeToolTip": "Pages\\LinksPage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-01-26T22:30:35.498Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DialogUtils.cs",
+              "DocumentMoniker": "C:\\dev\\LifeTracker\\Utils\\DialogUtils.cs",
+              "RelativeDocumentMoniker": "Utils\\DialogUtils.cs",
+              "ToolTip": "C:\\dev\\LifeTracker\\Utils\\DialogUtils.cs",
+              "RelativeToolTip": "Utils\\DialogUtils.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAAArwEcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T22:28:20.185Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "LinkEditView.xaml.cs",
+              "DocumentMoniker": "C:\\dev\\LifeTracker\\Views\\LinkEditView.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\LinkEditView.xaml.cs",
+              "ToolTip": "C:\\dev\\LifeTracker\\Views\\LinkEditView.xaml.cs",
+              "RelativeToolTip": "Views\\LinkEditView.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAK4BAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-25T17:20:12.784Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "DynamicTagCreationModal.xaml.cs",
+              "DocumentMoniker": "C:\\dev\\LifeTracker\\Modals\\DynamicTagCreationModal.xaml.cs",
+              "RelativeDocumentMoniker": "Modals\\DynamicTagCreationModal.xaml.cs",
+              "ToolTip": "C:\\dev\\LifeTracker\\Modals\\DynamicTagCreationModal.xaml.cs",
+              "RelativeToolTip": "Modals\\DynamicTagCreationModal.xaml.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAABCwBkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-24T09:09:21.275Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "DynamicTagCreationModalView.xaml.cs",
+              "DocumentMoniker": "C:\\dev\\LifeTracker\\Views\\DynamicTagCreationModalView.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\DynamicTagCreationModalView.xaml.cs",
+              "ToolTip": "C:\\dev\\LifeTracker\\Views\\DynamicTagCreationModalView.xaml.cs",
+              "RelativeToolTip": "Views\\DynamicTagCreationModalView.xaml.cs",
+              "ViewState": "AgIAAGUAAAAAAAAAAABCwBcAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-25T17:25:33.834Z"
             }
           ]
         }

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="LifeTracker.Views.LinkEditView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:LifeTracker.Models"
+    xmlns:converters="using:LifeTracker.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    
+    <Page.Resources>
+        <converters:ColorConverter x:Key="ColorConverter"/>
+        <DataTemplate x:Key="TagListViewTemplate" x:DataType="models:Tag">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="10">
+                <Button Content="x" CornerRadius="10" Click="TagRemoveButton_Click"/>
+                <TextBlock Text="{x:Bind Name}" 
+                           VerticalAlignment="Center"
+                           Foreground="{x:Bind CategoryColor, Converter={StaticResource ColorConverter}}"/>
+            </StackPanel>
+        </DataTemplate>
+    </Page.Resources>
+    
+    <Grid ColumnSpacing="30">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <StackPanel Grid.Column="0" Grid.Row="0" Orientation="Vertical" HorizontalAlignment="Center" Width="500" Spacing="20">
+            <!-- Image thumbnail -->
+            <Image x:Name="LinkThumbnailImage" Width="200">
+                <Image.Source>
+                    <BitmapImage UriSource="../Assets/picture_9068962.png" DecodePixelWidth="200" />
+                </Image.Source>
+            </Image>
+            <!-- Thumbnail buttons -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+                <Button x:Name="UploadButton" Content="Upload" Click="UploadButton_Click"/>
+                <Button x:Name="OpenButton" Content="Open" Click="OpenButton_OnClick"/>
+                <Button x:Name="PasteButton" Content="Paste" Click="PasteButton_Click"/>
+                <Button x:Name="ExtractButton" Content="Extract" Click="ExtractButton_OnClick"/>
+                <Button x:Name="ClearButton" Content="Clear" Click="ClearButton_Click"/>
+            </StackPanel>
+        </StackPanel>
+        <!-- Link information -->
+        <StackPanel Grid.Column="1" Grid.Row="0" Orientation="Vertical" MinWidth="400" Spacing="15">
+            <StackPanel>
+                <TextBox x:Name="UrlBox" Header="URL" TextChanged="UrlBox_OnTextChanged"/>
+                <TextBlock x:Name="UrlErrorBlock" Foreground="Red" FontFamily="Arial" FontSize="9" Visibility="Collapsed"/>
+            </StackPanel>
+            <StackPanel>
+                <TextBox x:Name="TitleBox" IsSpellCheckEnabled="False" Header="Title" TextChanged="TitleBox_OnTextChanged"/>
+                <TextBlock x:Name="TitleErrorBlock" Foreground="Red" FontFamily="Arial" FontSize="9" Visibility="Collapsed"/>
+            </StackPanel>
+            <TextBox x:Name="DescriptionBox"
+                     Header="Description"
+                     IsSpellCheckEnabled="False"
+                     AutomationProperties.Name="multi-line TextBox"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     MaxLength="300"
+                     MinWidth="400"
+                     MinHeight="100"/>
+        </StackPanel>
+        <!-- Tags' container -->
+        <StackPanel Grid.Column="2" Grid.Row="0" Orientation="Vertical" Spacing="15">
+            <StackPanel Orientation="Vertical" Spacing="5">
+                <AutoSuggestBox x:Name="TagSuggestBox" Header="Tags"
+                                TextChanged="TagSuggestBox_OnTextChanged"
+                                QuerySubmitted="TagSuggestBox_OnQuerySubmitted"
+                                SuggestionChosen="TagSuggestBox_OnSuggestionChosen"/>
+                <TextBlock x:Name="SuggestionError" Text="Name is not a valid tag" Visibility="Collapsed"/>
+            </StackPanel>
+            <ListView Height="500" 
+                      ItemsSource="{x:Bind TagListViewItems}" 
+                      ItemTemplate="{StaticResource TagListViewTemplate}"/>
+        </StackPanel>
+        <StackPanel Grid.Column="0" Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left" Spacing="10">
+            <Button x:Name="ConfirmButton" Content="Confirm" Click="ConfirmButton_OnClick"/>
+            <Button x:Name="CancelButton" Content="Cancel" Click="CancelButton_OnClick"/>
+        </StackPanel>
+    </Grid>
+</Page>

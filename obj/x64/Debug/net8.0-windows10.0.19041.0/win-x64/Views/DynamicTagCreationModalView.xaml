@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page x:ConnectionId='1'
+    x:Class="LifeTracker.Views.DynamicTagCreationModalView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:LifeTracker.Models"
+    xmlns:converters="using:LifeTracker.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <converters:ColorConverter x:Key="ColorConverter"/>
+        <DataTemplate x:Key="CategoryComboBoxItemTemplate"                             >
+            <StackPanel x:ConnectionId='3' Orientation="Horizontal" Spacing="15">
+                <Ellipse x:ConnectionId='4' Width="15"
+                         Height="15"
+                         VerticalAlignment="Center"
+                         HorizontalAlignment="Center"
+                                                                                                      />
+                <TextBlock x:ConnectionId='5'                      Style="{ThemeResource BaseTextBlockStyle}"/>
+            </StackPanel>
+        </DataTemplate>
+    </Page.Resources>
+    
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center" MinWidth="400" Width="400" MinHeight="300" 
+          RowSpacing="20" ColumnSpacing="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>  <!-- Header -->
+            <RowDefinition Height="Auto"/>  <!-- Tag name -->
+            <RowDefinition Height="Auto"/>  <!-- Tag name error -->
+            <RowDefinition Height="Auto"/>  <!-- Description -->
+            <RowDefinition Height="Auto"/>  <!-- Category -->
+            <RowDefinition Height="Auto"/>  <!-- Buttons -->
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        
+        <!-- Header block -->
+        <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" 
+                   HorizontalTextAlignment="Center" FontFamily="Arial" FontSize="18" Foreground="DeepPink">
+            <Run>The tag you are trying to add does not exist.</Run>
+            <LineBreak/>
+            <Run>Do you want to create a new one?</Run>
+        </TextBlock>
+        
+        <!-- Tag name -->
+        <TextBlock Grid.Row="1" Grid.Column="0"
+                   Text="Name"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right"/>
+        <TextBox x:ConnectionId='6' Grid.Row="1" Grid.Column="1" x:Name="TagNameBox"
+                 PlaceholderText="Tag name here"
+                 IsSpellCheckEnabled="False"
+                 VerticalAlignment="Center"
+                 HorizontalAlignment="Left"
+                 MinWidth="300"
+                                                                   
+                                                       />
+        
+        <!-- Tag name error -->
+        <TextBlock x:ConnectionId='7' Grid.Row="2" Grid.Column="1" x:Name="TagNameError" Margin="0,-20,0,0" 
+                   FontSize="10" Foreground="Red" Opacity="0"/>
+        
+        <!-- Description -->
+        <TextBlock Grid.Row="3" Grid.Column="0"
+                   Text="Description"
+                   HorizontalAlignment="Right"/>
+        <TextBox x:ConnectionId='8' Grid.Row="3" Grid.Column="1"
+                 x:Name="DescriptionBox"
+                 AutomationProperties.Name="multi-line TextBox"
+                 PlaceholderText="Description here"
+                 IsSpellCheckEnabled="False"
+                 HorizontalAlignment="Left"
+                 MinWidth="300"
+                                                                       
+                 TextWrapping="Wrap"
+                 AcceptsReturn="True"/>
+        
+        <!-- Category -->
+        <TextBlock Grid.Row="4" Grid.Column="0"
+                   Text="Category"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right"/>
+        <ComboBox x:ConnectionId='9' Grid.Row="4" Grid.Column="1"
+                  x:Name="CategoryComboBox"
+                  VerticalAlignment="Center"
+                  HorizontalAlignment="Left"
+                  MinWidth="300"
+                  PlaceholderText="Pick a category"
+                                                   
+                  ItemTemplate="{StaticResource CategoryComboBoxItemTemplate}"/>
+
+        <StackPanel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="15">
+            <Button x:ConnectionId='10' x:Name="CreateButton" Content="Create"                             />
+            <Button x:ConnectionId='11' x:Name="CancelButton" Content="Cancel"                             />
+        </StackPanel>
+    </Grid>
+</Page>
+

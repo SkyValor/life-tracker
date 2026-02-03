@@ -8,7 +8,13 @@
     mc:Ignorable="d">
 
     <StackPanel Orientation="Vertical" HorizontalAlignment="Left" MaxWidth="400">
-        <TextBox x:Name="NameBox" Header="Name"/>
+        <TextBox x:Name="NameBox" Header="Name" MaxLength="36" TextChanged="NameBox_OnTextChanged"/>
+        <TextBlock x:Name="NameErrorBlock" 
+                   Text="Name is invalid" 
+                   FontFamily="Arial"
+                   FontSize="9" 
+                   Foreground="Red"
+                   Visibility="Collapsed"/>
         <ColorPicker
             x:Name="ColorPicker"
             ColorSpectrumShape="Box"

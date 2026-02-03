@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="LifeTracker.Views.FilePickerCustomView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:LifeTracker.Models"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <DataTemplate x:Name="ImageWithInformation" x:DataType="models:CustomImage">
+            <Viewbox Height="100" Width="100" 
+                     Stretch="Uniform" StretchDirection="Both" 
+                     IsDoubleTapEnabled="True" DoubleTapped="GridItem_DoubleTapped">
+                <Image Source="{x:Bind ImagePath}" Stretch="Uniform"/>
+            </Viewbox>
+        </DataTemplate>
+    </Page.Resources>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock Text="Please choose an image" VerticalAlignment="Center" Foreground="DeepPink"/>
+        <GridView Grid.Row="1" 
+                  x:Name="ImagesGridView"
+                  ItemTemplate="{StaticResource ImageWithInformation}" ItemsSource="{x:Bind CustomImages}" 
+                  IsItemClickEnabled="True" SelectionMode="Single"
+                  BorderThickness="2" BorderBrush="Aqua">
+            <GridView.ItemContainerStyle>
+                <Style TargetType="GridViewItem">
+                    <Setter Property="Margin" Value="5,5,5,5"/>
+                </Style>
+            </GridView.ItemContainerStyle>
+            <GridView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <ItemsWrapGrid MaximumRowsOrColumns="3" Orientation="Horizontal"/>
+                </ItemsPanelTemplate>
+            </GridView.ItemsPanel>
+        </GridView>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" >
+            <Button Click="ChooseButton_OnClick">Choose</Button>
+            <Button Click="CancelButton_OnClick">Cancel</Button>
+        </StackPanel>
+    </Grid>
+</Page>

@@ -5,9 +5,21 @@
     <None Update="App.xaml">
       <SubType>Designer</SubType>
     </None>
+    <Page Update="Views\DynamicTagCreationModalView.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Modals\DynamicTagCreationModal.xaml">
+      <SubType>Designer</SubType>
+    </Page>
     <None Update="MainWindow.xaml">
       <SubType>Designer</SubType>
     </None>
+    <Page Update="Views\FilePickerCustomView.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Views\LinkEditView.xaml">
+      <SubType>Designer</SubType>
+    </Page>
     <Page Update="Views\TagEditView.xaml">
       <SubType>Designer</SubType>
     </Page>

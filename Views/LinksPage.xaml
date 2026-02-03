@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="LifeTracker.Pages.LinksPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:LifeTracker.Models"
+    xmlns:converters="using:LifeTracker.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <converters:ColorConverter x:Key="ColorConverter"/>
+        <DataTemplate x:Key="TagListViewTemplate" x:DataType="models:Tag">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="10">
+                <Button Content="x" CornerRadius="10" Click="TagRemoveButton_Click"/>
+                <TextBlock Text="{x:Bind Name}" 
+                           VerticalAlignment="Center"
+                           Foreground="{x:Bind CategoryColor, Converter={StaticResource ColorConverter}}"/>
+            </StackPanel>
+        </DataTemplate>
+        <DataTemplate x:Name="ImageOverlayTemplate" x:DataType="models:Link">
+            <Grid Width="100">
+                <Image Source="{x:Bind ImageSource}" Stretch="Uniform"/>
+                <StackPanel Orientation="Vertical" Height="40" VerticalAlignment="Bottom" Padding="5,1,5,1"
+                            Background="LightGray" Opacity=".45">
+                    <TextBlock Text="{x:Bind Title}"/>
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+    
+    <Grid RowSpacing="10" ColumnSpacing="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <CommandBar Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Left" DefaultLabelPosition="Right">
+            <AppBarButton Label="Add" Icon="Add" Click="AddLinkButton_Click"/>
+            <AppBarButton x:Name="EditButton" Label="Edit" Icon="Edit" Click="EditLinkButton_Click" IsEnabled="False"/>
+            <AppBarButton x:Name="DeleteButton" Label="Delete" Icon="Delete" Click="DeleteLinkButton_Click" IsEnabled="False"/>
+        </CommandBar>
+        
+        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Vertical">
+            <AutoSuggestBox x:Name="TagSuggestBox"
+                            Width="400"
+                            HorizontalAlignment="Left"
+                            PlaceholderText="Search a tag by name"
+                            TextChanged="TagAutoSuggestBox_OnTextChanged"
+                            QuerySubmitted="TagSuggestBox_OnQuerySubmitted"
+                            SuggestionChosen="TagSuggestBox_OnSuggestionChosen"/>
+            <ListView SelectionMode="Single"
+                      ItemsSource="{x:Bind TagListViewItems}"
+                      ItemTemplate="{StaticResource TagListViewTemplate}"/>
+        </StackPanel>
+        <Button Grid.Row="2" Grid.Column="0" 
+                x:Name="SearchButton" 
+                Content="Search" 
+                Click="SearchButton_OnClick"/>
+        <ItemsView Grid.Row="1" Grid.RowSpan="2" Grid.Column="1"
+                   x:Name="LinkItemsView"
+                   ItemsSource="{x:Bind LinksOnDisplay}" 
+                   IsItemInvokedEnabled="True" 
+                   SelectionMode="Single" 
+                   SelectionChanged="LinkItemsView_OnSelectionChanged">
+            <ItemsView.ItemTemplate>
+                <DataTemplate x:DataType="models:Link">
+                    <ItemContainer>
+                        <Border BorderThickness="1" BorderBrush="White" CornerRadius="12" Width="260" Height="150">
+                            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                <Image Source="{x:Bind ImageSource}" MaxWidth="256" MaxHeight="144" Stretch="Uniform"/>
+                                <TextBlock Text="{x:Bind Title}"/>
+                            </StackPanel>
+                        </Border>
+                    </ItemContainer>
+                </DataTemplate>
+            </ItemsView.ItemTemplate>
+            <ItemsView.Layout>
+                <LinedFlowLayout ItemsStretch="None" LineHeight="160" LineSpacing="10" MinItemSpacing="10"/>
+            </ItemsView.Layout>
+        </ItemsView>
+        
+        <!-- <ItemsView Grid.Row="1" Grid.Column="1" -->
+        <!--            HorizontalAlignment="Left" -->
+        <!--            ItemsSource="{x:Bind Links}" -->
+        <!--            ItemTemplate="{StaticResource LinedFlowLayoutItemTemplate}"> -->
+        <!--     <ItemsView.Layout> -->
+        <!--         <LinedFlowLayout ItemsStretch="Fill" -->
+        <!--                          LineHeight="160" -->
+        <!--                          LineSpacing="5" -->
+        <!--                          MinItemSpacing="5"/> -->
+        <!--     </ItemsView.Layout> -->
+        <!-- </ItemsView> -->
+        
+        <!-- <GridView Grid.Row="1" Grid.Column="1" -->
+        <!--           x:Name="ListGridView" -->
+        <!--           ItemsSource="{x:Bind Links}" -->
+        <!--           ItemTemplate="{StaticResource ImageOverlayTemplate}" -->
+        <!--           HorizontalAlignment="Stretch" -->
+        <!--           IsItemClickEnabled="True" -->
+        <!--           SelectionMode="Single" -->
+        <!--           ItemClick="ListGridView_OnItemClick" -->
+        <!--           BorderThickness="1" -->
+        <!--           BorderBrush="Aqua"> -->
+        <!-- </GridView> -->
+    </Grid>
+</Page>

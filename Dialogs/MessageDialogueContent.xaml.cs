@@ -1,14 +1,12 @@
 namespace LifeTracker.Dialogs;
 
-using Microsoft.UI.Xaml.Controls;
-
-public sealed partial class MessageDialogueContent : Page
+public sealed partial class MessageDialogueContent
 {
     public MessageDialogueContent()
     {
         InitializeComponent();
     }
 
-    public void SetMessage(string message)=> MessageBox.Text = message;
+    public void SetMessage(string message) => MessageBox.Text = message;
     
 }

@@ -14,7 +14,6 @@ public partial class ColorConverter : IValueConverter
         // This converts the color as a string to an object of type SolidColorBrush.
         if (value is string colorString)
         {
-            Console.WriteLine($"Converting string {value}...");
             if (colorString.StartsWith('#'))
             {
                 // Treat the string as a hexadecimal color descriptor

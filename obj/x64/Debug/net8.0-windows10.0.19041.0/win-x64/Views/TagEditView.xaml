@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page x:ConnectionId='1'
+    x:Class="LifeTracker.Views.TagEditView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:LifeTracker.Models"
+    xmlns:converters="using:LifeTracker.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <converters:ColorConverter x:Key="ColorConverter"/>
+        <DataTemplate x:Key="CategoryComboBoxItemTemplate"                             >
+            <StackPanel x:ConnectionId='3' Orientation="Horizontal" Spacing="15">
+                <Ellipse x:ConnectionId='4' Width="12" 
+                         Height="12" 
+                         VerticalAlignment="Center" 
+                         HorizontalAlignment="Center"
+                                                                                                      />
+                
+                <TextBlock x:ConnectionId='5'                      
+                           Style="{ThemeResource BaseTextBlockStyle}"/>
+            </StackPanel>
+        </DataTemplate>
+    </Page.Resources>
+    
+    <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Spacing="25">
+        <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Width="400" MaxWidth="800" Spacing="5">
+            <TextBox x:ConnectionId='11' x:Name="NameBox"
+                     Header="Name"
+                     MaxLength="36"
+                                                        />
+        
+            <TextBlock x:ConnectionId='12' x:Name="NameErrorBlock"
+                       Text="Name is invalid"
+                       FontFamily="Arial"
+                       FontSize="9"
+                       Foreground="Red"
+                       Visibility="Collapsed"/>
+        </StackPanel>
+        <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Width="400" MaxWidth="800" Spacing="5">
+            <TextBox x:ConnectionId='9' x:Name="DescriptionBox"
+                     AutomationProperties.Name="multi-line TextBox"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                     Header="Description"
+                     AcceptsReturn="True"
+                     MaxLength="300"
+                     TextWrapping="Wrap"/>
+        
+            <TextBlock x:ConnectionId='10' x:Name="DescriptionErrorBlock"
+                       Text="Description is invalid"
+                       FontFamily="Arial"
+                       FontSize="9"
+                       Foreground="Red"
+                       Visibility="Collapsed"/>
+        </StackPanel>
+        <ComboBox x:ConnectionId='6' x:Name="CategoriesComboBox"
+                  HorizontalAlignment="Left"
+                  Width="400"
+                  MaxWidth="800"
+                  Header="Categories" 
+                  PlaceholderText="Pick a category"
+                                                   
+                  ItemTemplate="{StaticResource CategoryComboBoxItemTemplate}"/>
+        
+        <StackPanel Orientation="Horizontal" Spacing="25">
+            <Button x:ConnectionId='7' x:Name="ConfirmButton"                              >Confirm</Button>
+            <Button x:ConnectionId='8' x:Name="CancelButton"                             >Cancel</Button>
+        </StackPanel>
+    </StackPanel>
+</Page>
+

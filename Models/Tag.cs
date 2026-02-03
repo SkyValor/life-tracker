@@ -1,12 +1,15 @@
-﻿using System;
-
-namespace LifeTracker.Models
+﻿namespace LifeTracker.Models
 {
+    using System.ComponentModel.DataAnnotations;
+    using Windows.UI;
+
     public class Tag
     {
-        public Guid ID { get; set; } = Guid.Empty;
-        public Guid CategoryID { get; set; } = Guid.Empty;
-        public string DisplayName { get; set; } = string.Empty;
-        public string InternalName { get; set; } = string.Empty;
+        public int ID { get; set; }
+        [MaxLength(36)] public string Name { get; set; } = string.Empty;
+        [MaxLength(300)] public string Description { get; set; } = string.Empty;
+        public int? CategoryID { get; set; }
+        public Color CategoryColor { get; set; }
     }
+    
 }

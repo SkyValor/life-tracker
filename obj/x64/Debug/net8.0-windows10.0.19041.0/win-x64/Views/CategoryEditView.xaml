@@ -8,8 +8,14 @@
     mc:Ignorable="d">
 
     <StackPanel Orientation="Vertical" HorizontalAlignment="Left" MaxWidth="400">
-        <TextBox x:ConnectionId='2' x:Name="NameBox" Header="Name"/>
-        <ColorPicker x:ConnectionId='3'
+        <TextBox x:ConnectionId='2' x:Name="NameBox" Header="Name" MaxLength="36"                                    />
+        <TextBlock x:ConnectionId='3' x:Name="NameErrorBlock" 
+                   Text="Name is invalid" 
+                   FontFamily="Arial"
+                   FontSize="9" 
+                   Foreground="Red"
+                   Visibility="Collapsed"/>
+        <ColorPicker x:ConnectionId='4'
             x:Name="ColorPicker"
             ColorSpectrumShape="Box"
             IsMoreButtonVisible="False"
@@ -20,8 +26,8 @@
             IsAlphaSliderVisible="False"
             IsAlphaTextInputVisible="False"/>
         <StackPanel Orientation="Horizontal" Spacing="25">
-            <Button x:ConnectionId='4' x:Name="ConfirmButton"                              >Confirm</Button>
-            <Button x:ConnectionId='5' x:Name="CancelButton"                       >Cancel</Button>
+            <Button x:ConnectionId='5' x:Name="ConfirmButton"                              >Confirm</Button>
+            <Button x:ConnectionId='6' x:Name="CancelButton"                       >Cancel</Button>
         </StackPanel>
     </StackPanel>
 </Page>

@@ -1,11 +1,11 @@
 ﻿namespace LifeTracker.Models
 {
-    using System;
+    using System.ComponentModel.DataAnnotations;
 
     public class Category
     {
-        public Guid ID { get; set; } = Guid.Empty;
-        public string Name { get; set; } = string.Empty;
-        public string Color { get; set; } = string.Empty;
+        public int ID { get; set; }
+        [MaxLength(36)] public string Name { get; set; } = string.Empty;
+        [MaxLength(11)] public string Color { get; set; } = string.Empty;
     }
 }

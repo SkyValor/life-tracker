@@ -23,7 +23,7 @@
         <TitleBar x:Name="AppTitleBar" 
                   Title="WinUI Notes"
                   IsBackButtonVisible="True"
-                  IsBackButtonEnabled="{x:Bind rootFrame.CanGoBack, Mode=OneWay}"
+                  IsBackButtonEnabled="{x:Bind RootFrame.CanGoBack, Mode=OneWay}"
                   BackRequested="AppTitleBar_BackRequested">
             <TitleBar.IconSource>
                 <FontIconSource Glyph="&#xF4AA;"/>
@@ -31,14 +31,7 @@
         </TitleBar>
         
         <!-- App content -->
-        <Frame x:Name="rootFrame" Grid.Row="1"
+        <Frame x:Name="RootFrame" Grid.Row="1"
                SourcePageType="views:AppPage"/>
-
-        <!--
-        <AutoSuggestBox PlaceholderText="Search" QueryIcon="Find" Width="200"
-                        TextChanged="AutoSuggestBox_TextChanged"
-                        QuerySubmitted="AutoSuggestBox_QuerySubmitted"
-                        SuggestionChosen="AutoSuggestBox_SuggestionChosen"/>
-        -->
     </Grid>
 </Window>

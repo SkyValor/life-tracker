@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LifeTracker")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+421d40dd79792a250bec588e75894ac7f3218ccd")]
 [assembly: System.Reflection.AssemblyProductAttribute("LifeTracker")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LifeTracker")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
